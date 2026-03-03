@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ron Russell Roofing, Inc. | Jacksonville, FL</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #8b1a1a;
+    --primary-dark: #6b1414;
+    --primary-light: #a82020;
+    --white: #ffffff;
+    --gray-light: #f5f5f5;
+    --gray: #666666;
+    --dark: #1a1a1a;
+  }
+  body { font-family: 'Open Sans', sans-serif; color: var(--dark); }
+  h1, h2, h3 { font-family: 'Merriweather', serif; }
+  nav {
+    background: var(--dark);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { color: var(--white); font-family: 'Merriweather', serif; font-size: 1.1rem; font-weight: 700; }
+  .nav-phone { color: #f5c518; font-weight: 700; font-size: 1rem; text-decoration: none; }
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 80px 24px 90px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #f5c518;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    max-width: 820px;
+    margin: 0 auto 20px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 600px;
+    margin: 0 auto 36px;
+    opacity: 0.92;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: #f5c518;
+    color: var(--dark);
+    padding: 18px 44px;
+    border-radius: 4px;
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.35); }
+  .trust-bar {
+    background: var(--dark);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    padding: 18px 32px;
+    text-align: center;
+    font-size: 0.95rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-item strong { display: block; font-size: 1.3rem; color: #f5c518; }
+  section { padding: 72px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { text-align: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+  .section-title { text-align: center; font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 16px; color: var(--dark); }
+  .section-sub { text-align: center; color: var(--gray); font-size: 1.05rem; max-width: 600px; margin: 0 auto 52px; line-height: 1.7; }
+  .services { background: var(--gray-light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .service-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--primary);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+  .service-icon { font-size: 2.4rem; margin-bottom: 14px; }
+  .service-card h3 { font-size: 1.05rem; color: var(--dark); margin-bottom: 8px; }
+  .service-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+  .usps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .usp-item { text-align: center; padding: 32px 20px; border-radius: 8px; background: var(--gray-light); }
+  .usp-icon { font-size: 2.8rem; margin-bottom: 14px; }
+  .usp-item h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--primary); }
+  .usp-item p { font-size: 0.92rem; color: var(--gray); line-height: 1.6; }
+  .contact { background: var(--primary); color: var(--white); }
+  .contact .section-title { color: var(--white); }
+  .contact .section-sub { color: rgba(255,255,255,0.85); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-phone { font-size: clamp(1.8rem, 4vw, 2.6rem); font-family: 'Merriweather', serif; font-weight: 900; color: #f5c518; text-decoration: none; display: block; margin: 16px 0 24px; }
+  .contact-info p { font-size: 1rem; line-height: 1.8; opacity: 0.9; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .contact-form input, .contact-form textarea {
+    padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    outline: none;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.6); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: #f5c518; }
+  .contact-form textarea { height: 130px; resize: vertical; }
+  .btn-submit { background: #f5c518; color: var(--dark); border: none; padding: 16px 36px; border-radius: 4px; font-family: 'Merriweather', serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s; }
+  .btn-submit:hover { transform: translateY(-2px); }
+  footer { background: var(--dark); color: rgba(255,255,255,0.6); text-align: center; padding: 32px 24px; font-size: 0.9rem; }
+  footer strong { color: var(--white); }
+  @media (max-width: 700px) {
+    .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+    .trust-item { padding: 14px 18px; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Ron Russell Roofing, Inc.</div>
+  <a href="tel:9047366076" class="nav-phone">&#128222; (904) 736-6076</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">&#11088; BBB A+ Rated &nbsp;|&nbsp; Veteran Owned</div>
+  <h1>Jacksonville Roofers Since 1994.<br>Veteran Owned. BBB A+.<br>Your Best Friend on the Roof.</h1>
+  <p>30+ years protecting Jacksonville homes and businesses. From repairs to full replacements, we do it right the first time.</p>
+  <a href="#contact" class="btn-primary">Get a Free Estimate</a>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><strong>30+</strong>Years in Business</div>
+  <div class="trust-item"><strong>BBB A+</strong>Accredited</div>
+  <div class="trust-item"><strong>Veteran</strong>Owned &amp; Operated</div>
+  <div class="trust-item"><strong>3D</strong>Remodeling Tool</div>
+</div>
+
+<section class="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Roofing Services</h2>
+    <p class="section-sub">From minor repairs to complete replacements, Ron Russell Roofing handles every job with precision and pride.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">&#128296;</div>
+        <h3>Roof Repair</h3>
+        <p>Leaks, missing shingles, storm damage. We diagnose and fix fast.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#127968;</div>
+        <h3>Roof Replacement</h3>
+        <p>Full tear-off and replacement with premium materials and expert installation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128295;</div>
+        <h3>Metal Roofing</h3>
+        <p>Durable, energy-efficient metal roofing built to last decades in Florida weather.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#127959;</div>
+        <h3>Residential &amp; Commercial</h3>
+        <p>Serving Jacksonville homeowners and business owners with equal dedication.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9728;</div>
+        <h3>Tesla Solar</h3>
+        <p>Authorized Tesla Solar installer. Go solar and save on energy bills for good.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Jacksonville's Most Trusted Roofer</h2>
+    <p class="section-sub">We earn trust through decades of quality work, honest pricing, and standing behind every job we do.</p>
+    <div class="usps-grid">
+      <div class="usp-item">
+        <div class="usp-icon">&#127894;</div>
+        <h3>Veteran Owned</h3>
+        <p>Proudly veteran-owned and operated. Military discipline and integrity in every project.</p>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">&#128197;</div>
+        <h3>30+ Years Experience</h3>
+        <p>Since 1994, we've been protecting Jacksonville roofs through hurricanes, storms, and Florida heat.</p>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">&#127942;</div>
+        <h3>BBB A+ Rated</h3>
+        <p>Accredited by the Better Business Bureau with the highest rating. You're in safe hands.</p>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">&#128187;</div>
+        <h3>3D Remodeling Tool</h3>
+        <p>See exactly what your new roof will look like before we start with our cutting-edge 3D visualization tool.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label" style="color:#f5c518">Get In Touch</div>
+    <h2 class="section-title">Ready for a Free Estimate?</h2>
+    <p class="section-sub">Call us today or fill out the form and we'll get back to you within one business day.</p>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>Call us directly:</p>
+        <a href="tel:9047366076" class="contact-phone">(904) 736-6076</a>
+        <p>&#128205; Serving Jacksonville, FL and surrounding areas<br>
+        &#8987; Monday-Saturday: 7am-6pm<br>
+        &#128737; Licensed, Insured &amp; BBB Accredited<br>
+        &#127894; Veteran Owned &amp; Operated</p>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="tel" placeholder="Your Phone Number" />
+        <input type="email" placeholder="Your Email" />
+        <textarea placeholder="Tell us about your roofing needs..."></textarea>
+        <button type="submit" class="btn-submit">Send My Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Ron Russell Roofing, Inc.</strong> | Jacksonville, FL | (904) 736-6076<br>
+  <span style="font-size:0.8rem;opacity:0.6">2024 Ron Russell Roofing, Inc. All rights reserved. Licensed &amp; Insured. BBB A+ Accredited. Veteran Owned.</span>
+</footer>
+
+</body>
+</html>
